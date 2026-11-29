@@ -1,0 +1,65 @@
+/* Escritório IA v34 — monitor legível de frente, progresso amplo e comandos de tarefa */
+.bia-studio{perspective:1200px}
+.bia-monitor-overlay.bia-screen-toward-user{
+ position:absolute;z-index:3;right:3.2%;top:44%;width:43%;height:38%;
+ display:flex;flex-direction:column;justify-content:space-around;gap:8px;
+ padding:15px 17px;color:#eafdfa;font-size:clamp(10px,1.35vw,17px);
+ background:linear-gradient(145deg,#183d5b 0%,#071b30 88%);
+ border:8px solid #203e52;border-radius:15px;
+ box-shadow:0 9px 0 #152536,0 15px 24px #0009,inset 0 0 20px #123c54;
+ transform:perspective(900px) rotateY(-8deg) rotateZ(-1deg);
+ text-shadow:none;overflow:hidden;pointer-events:none;
+}
+.bia-screen-header{display:flex;align-items:center;gap:8px;border-bottom:1px solid #2b6476;padding-bottom:7px}
+.bia-screen-header>span{color:#76f1c7;font-size:1.65em;line-height:1}
+.bia-screen-header strong{color:#fff;font-size:clamp(10px,1.22vw,16px);line-height:1.15;overflow-wrap:anywhere}
+.bia-screen-line{display:flex;align-items:center;gap:7px;line-height:1.27;font-weight:700;min-height:1.65em}
+.bia-screen-status-dot{flex:none;display:block;width:8px;height:8px;border:1px solid #78f5d5;border-radius:50%;box-shadow:0 0 7px #47e6bd}
+.bia-screen-waveform{min-height:24px;height:22%;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #277f80;border-radius:9px;background:#082d42;padding:5px 10px}
+.bia-screen-waveform span{display:block;flex:1;max-width:7px;height:24%;min-height:4px;background:#59edcc;border-radius:9px;opacity:.8}
+.bia-screen-waveform span:nth-child(3n){height:42%}.bia-screen-waveform span:nth-child(4n){height:70%}
+.bia-studio.bia-is-listening .bia-screen-waveform span{animation:biaScreenWave .65s ease-in-out infinite alternate}
+.bia-studio.bia-is-listening .bia-screen-waveform span:nth-child(2n){animation-delay:.19s}
+.bia-studio.bia-is-listening .bia-screen-waveform span:nth-child(3n){animation-delay:.34s}
+@keyframes biaScreenWave{from{height:14%}to{height:92%}}
+.bia-visual-progress{padding:20px 22px 18px;margin:14px 0 16px;border:1.5px solid #89c8e7;border-radius:22px;background:linear-gradient(145deg,#1c4364 0%,#0c2c4a 88%);box-shadow:0 0 16px #30ace92c,inset 0 1px #ffffff26}
+.bia-progress-heading{display:flex;align-items:center;gap:14px}
+.bia-progress-icon{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:17px;background:linear-gradient(135deg,#167e70,#075448);border:1.5px solid #83ffde;color:white;font-size:31px;box-shadow:inset 0 0 12px #58ffb83b}
+.bia-progress-heading strong{font-size:clamp(18px,2.5vw,27px);line-height:1.2;letter-spacing:-.3px}
+.bia-progress-row{display:flex;align-items:center;gap:15px;margin:15px 0 10px;padding-left:72px}
+.bia-visual-progress-track{flex:1;height:16px;border:1.5px solid #aad5e9;border-radius:99px;background:#183950;box-shadow:inset 0 2px 5px #0005;overflow:hidden}
+.bia-visual-progress-track span,.bia-visual-progress.is-working .bia-visual-progress-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#30e4b4,#83ffdb);box-shadow:0 0 9px #39f4c3;animation:none;transform:none;transition:width .35s ease;width:0}
+#biaProgressPercent{flex:none;min-width:56px;text-align:right;font-size:clamp(18px,2.4vw,26px);font-weight:900;color:#f4faff}
+.bia-visual-progress p{padding-left:72px;margin:0;color:#dcebf5;font-size:14px}
+.bia-cancel-activity{display:block;margin:13px 0 0 auto;border:1px solid #6696ae;border-radius:11px;background:#0b2b45;color:#c7e4f1;font-size:12px;font-weight:700;padding:8px 11px}
+.bia-cancel-activity:hover,.bia-cancel-activity:focus-visible{background:#244962;color:white;border-color:#9dcee2}
+.office-completion-toast{position:fixed;z-index:250;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:14px 20px;color:#eafff9;background:linear-gradient(130deg,#086856,#0e3e4b);border:1px solid #88f8da;border-radius:14px;box-shadow:0 9px 30px #001625ab;font-weight:800;font-size:13px;text-align:center}
+.bia-studio.bia-is-listening .bia-screen-toward-user{border-color:#ee6976}
+.bia-flow-active .bia-flow-activity .bia-loading-track{display:none}
+.office3d-wrap{border:2px solid #a0d4ee;box-shadow:0 0 24px #33a1d52b,0 12px 45px #010c1888}
+.scene-agent-card{border:1px solid #83cbe6;backdrop-filter:blur(16px);box-shadow:0 8px 22px #0013219c}
+.scene-agent-head>span.bia-portrait{background-size:440%}
+@media(max-width:670px){
+ .bia-monitor-overlay.bia-screen-toward-user{
+  top:45%;right:2%;width:48%;height:40%;gap:4px;border-width:5px;
+  border-radius:10px;padding:7px 7px;transform:perspective(500px) rotateY(-7deg) rotateZ(-.8deg);
+  font-size:clamp(8px,2.4vw,11px);
+ }
+ .bia-screen-header{gap:4px;padding-bottom:4px}
+ .bia-screen-header>span{font-size:15px}
+ .bia-screen-header strong{font-size:clamp(8px,2.4vw,11px)}
+ .bia-screen-line{gap:5px;font-size:clamp(8px,2.25vw,11px)}
+ .bia-screen-status-dot{width:6px;height:6px}
+ .bia-screen-waveform{min-height:14px;height:20%;gap:2px;padding:3px 4px;border-radius:5px}
+ .bia-screen-waveform span{min-width:2px}
+ .bia-visual-progress{margin:11px 0 13px;padding:12px;border-radius:16px;gap:0}
+ .bia-progress-heading{gap:10px}
+ .bia-progress-icon{width:43px;height:43px;font-size:24px;border-radius:11px}
+ .bia-progress-heading strong{font-size:clamp(14px,4vw,18px);line-height:1.22}
+ .bia-progress-row{padding-left:53px;gap:9px;margin:9px 0 6px}
+ .bia-visual-progress-track{height:14px}
+ #biaProgressPercent{font-size:17px;min-width:40px}
+ .bia-visual-progress p{font-size:12px;padding-left:53px}
+ .bia-cancel-activity{font-size:11px;padding:8px 10px;margin-top:9px}
+}
+@media(prefers-reduced-motion:reduce){.bia-screen-waveform span{animation:none!important}.bia-visual-progress-track span{transition:none}}

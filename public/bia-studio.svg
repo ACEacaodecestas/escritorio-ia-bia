@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" role="img" aria-label="Ilustração da Bia trabalhando ao computador no escritório GEPE ACE">
+<defs>
+ <linearGradient id="wall" x2=".8" y2="1"><stop stop-color="#e3f2f6"/><stop offset="1" stop-color="#9fbdc8"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2=".2"><stop stop-color="#d6e9f0" stop-opacity=".72"/><stop offset="1" stop-color="#7ba4b9" stop-opacity=".34"/></linearGradient>
+ <linearGradient id="desk" x2="0" y2="1"><stop stop-color="#e6b985"/><stop offset="1" stop-color="#bd8658"/></linearGradient>
+ <linearGradient id="hair" x2=".2" y2="1"><stop stop-color="#6b3b28"/><stop offset=".55" stop-color="#38231e"/><stop offset="1" stop-color="#231d23"/></linearGradient>
+ <linearGradient id="shirt" x2=".2" y2="1"><stop stop-color="#2c829d"/><stop offset="1" stop-color="#10516a"/></linearGradient>
+ <linearGradient id="screen" x2="0" y2="1"><stop stop-color="#071c32"/><stop offset="1" stop-color="#0e3450"/></linearGradient>
+ <radialGradient id="face" cx=".25" cy=".18" r=".84"><stop stop-color="#ffd6b1"/><stop offset=".8" stop-color="#db956d"/><stop offset="1" stop-color="#c47d57"/></radialGradient>
+ <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="1000" height="610" fill="url(#wall)"/>
+<path d="M0 0H1000V355L0 435Z" fill="#d1e5ea"/>
+<g opacity=".58"><path d="M460 0V395M705 0V395M0 380H1000" stroke="#244e66" stroke-width="13"/><path d="M460 0V395M705 0V395" stroke="#f6fafb" stroke-width="4"/><path d="M480 0H690V365H480Z" fill="url(#glass)"/><path d="M712 0H1000V365H712Z" fill="url(#glass)"/></g>
+<rect x="62" y="76" width="238" height="63" rx="6" fill="#0b3650" stroke="#d9b47d" stroke-width="5"/><text x="181" y="115" fill="#fff9e4" font-size="26" font-family="Arial,sans-serif" font-weight="700" text-anchor="middle">GEPE · ACE</text>
+<g opacity=".92"><rect x="47" y="287" width="176" height="154" rx="9" fill="#d6d6cf"/><rect x="59" y="298" width="152" height="130" rx="5" fill="#f3eee3"/><path d="M135 300V430M58 367H212" stroke="#b8beb8" stroke-width="4"/><path d="M105 318h14v50h-14zm16-4h13v54h-13zm17 8h14v46h-14z" fill="#254b66"/></g>
+<g transform="translate(50 188)"><path d="M40 158c-13-39-39-55-37-98 31 2 45 23 47 58-3-48 0-93 21-106 18 20 6 74-3 109 19-35 51-44 73-33-8 32-33 49-61 54 26-7 48-6 67 9-22 17-55 22-86 11z" fill="#4e9961"/><path d="M60 164c-12-35-32-72-37-112m37 112c10-62 16-100 16-133m-12 132c19-39 43-53 65-64" stroke="#2d6845" stroke-width="4" fill="none"/><path d="M44 157h38l-6 54H50z" fill="#faf6ed"/></g>
+<path d="M0 464 1000 404v206H0Z" fill="#b7d1d4"/>
+<path d="M0 460 1000 412" stroke="#e9f2f4" stroke-width="5"/>
+<ellipse cx="472" cy="548" rx="450" ry="36" fill="#1c4355" opacity=".3" filter="url(#shadow)"/>
+<!-- Chair and Bia hair -->
+<rect x="210" y="290" width="216" height="245" rx="63" fill="#1b3c52" stroke="#152c42" stroke-width="12"/>
+<ellipse cx="324" cy="270" rx="112" ry="137" fill="url(#hair)"/>
+<path d="M214 283Q193 216 236 177Q226 116 301 103Q387 94 423 171Q449 218 432 302L410 369 239 376Z" fill="url(#hair)"/>
+<!-- upper torso -->
+<path d="M241 345Q262 318 301 322L374 325Q415 332 445 405L472 499 204 499Q190 405 241 345Z" fill="url(#shirt)" stroke="#14435b" stroke-width="3"/>
+<path d="M304 320 337 319 352 354 325 387 295 354Z" fill="#eaa783"/>
+<path d="M287 334 325 384 280 359M360 333 325 384 365 357" stroke="#a6d8e1" stroke-width="8" fill="none"/>
+<!-- head -->
+<path d="M258 162Q290 120 362 156Q410 172 405 253Q399 312 354 333Q284 351 253 295Q226 230 258 162Z" fill="url(#face)"/>
+<path d="M250 228Q220 207 232 255L254 271M404 224Q429 207 420 255L403 270" fill="#dc9e7b"/>
+<path d="M238 206Q221 144 279 125Q340 85 399 142Q424 174 412 228Q391 208 386 183Q319 170 283 137Q269 196 238 206Z" fill="url(#hair)"/>
+<path d="M276 203q19-13 40-4m46-5q21-10 38 3" stroke="#44251f" stroke-width="7" stroke-linecap="round" fill="none"/>
+<ellipse cx="299" cy="226" rx="13" ry="17" fill="#fff7e9"/><ellipse cx="378" cy="225" rx="13" ry="17" fill="#fff7e9"/>
+<ellipse cx="301" cy="230" rx="6" ry="10" fill="#291f20"/><ellipse cx="378" cy="229" rx="6" ry="10" fill="#291f20"/>
+<circle cx="303" cy="226" r="3" fill="#fff"/><circle cx="381" cy="226" r="3" fill="#fff"/>
+<path d="M347 233q-9 20 3 23" fill="none" stroke="#ae624a" stroke-width="3" stroke-linecap="round"/>
+<path d="M308 283Q340 309 370 280" stroke="#b45a54" stroke-width="6" stroke-linecap="round" fill="none"/>
+<ellipse cx="274" cy="269" rx="18" ry="11" fill="#ed8f83" opacity=".28"/><ellipse cx="397" cy="266" rx="14" ry="10" fill="#ed8f83" opacity=".2"/>
+<!-- Badges -->
+<path d="M324 388v45" stroke="#9bd9dc" stroke-width="5"/><rect x="295" y="424" width="65" height="72" rx="7" fill="#f8fefb" stroke="#53cbb5" stroke-width="4"/><path d="M327 437l9 12-9 12-9-12z" fill="#17a87f"/><text x="327" y="483" text-anchor="middle" font-size="17" font-family="Arial" fill="#18394c" font-weight="800">Bia</text>
+<!-- Desk -->
+<path d="M18 496 949 467 985 530 38 561Z" fill="url(#desk)" stroke="#946845" stroke-width="5"/>
+<path d="M38 560V598H985V528Z" fill="#8b654a" opacity=".95"/>
+<!-- Bia forearms and hands -->
+<path d="M254 405Q278 422 338 450L463 481" stroke="#266e8c" stroke-width="48" stroke-linecap="round" fill="none"/>
+<path d="M374 407Q404 424 458 446L561 484" stroke="#23768f" stroke-width="42" stroke-linecap="round" fill="none"/>
+<ellipse cx="477" cy="490" rx="33" ry="16" fill="#dc9b72"/><ellipse cx="557" cy="484" rx="31" ry="16" fill="#df9f7a"/>
+<!-- Monitor -->
+<path d="M623 278 946 271q15 0 15 15V472q0 15-15 16L630 500q-13 0-13-16V289q0-12 6-11z" fill="#172d40" stroke="#081a29" stroke-width="9"/>
+<path d="M641 294 940 287V465L641 480Z" fill="url(#screen)"/>
+<path d="M783 491 775 539 816 538 814 488Z" fill="#203447"/><path d="M733 540h122v13H733z" fill="#213748"/>
+<path d="M662 316h250m-250 25h215m-215 29h233m-233 30h172" stroke="#26778b" stroke-width="3" opacity=".37"/>
+<path d="M658 321h68" stroke="#56dfbb" stroke-width="5"/>
+<!-- keyboard -->
+<path d="M432 519 614 509 662 540 474 551Z" fill="#1b2d3d"/>
+<path d="M444 523 610 514M453 530 621 521M464 537 633 528" stroke="#9db4b8" stroke-width="3" opacity=".55"/>
+<!-- mug -->
+<ellipse cx="126" cy="477" rx="42" ry="13" fill="#f4f7f6"/><path d="M86 474v53q0 20 39 20t41-20v-53" fill="#f5f8f7"/><path d="M164 486q35-4 35 18-1 21-35 16" fill="none" stroke="#f6f8f7" stroke-width="12"/><path d="M127 492l12 14-12 14-13-14z" fill="#27b88d"/>
+<!-- Desk plants -->
+<g transform="translate(816 387) scale(.7)"><path d="M26 98q-7-72-40-76Q-27 61 18 83 10 38 41 4q23 30-6 74 17-38 57-44Q91 79 42 90" fill="#3a9866"/><path d="M15 92h49l-6 58H20Z" fill="#faf8ed"/></g>
+</svg>

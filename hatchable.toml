@@ -1,0 +1,29 @@
+[ai]
+required = true
+pin = "google"
+description = "Agentes de IA do escritorio virtual GEPE. Configure um provedor de IA para conversar livremente; indicadores e relatorios ACE funcionam sem modelo externo."
+
+[[api]]
+name = "gmail"
+auth = "oauth2"
+base_url = "https://gmail.googleapis.com"
+authorize_url = "https://accounts.google.com/o/oauth2/v2/auth"
+token_url = "https://oauth2.googleapis.com/token"
+scopes = ["https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/gmail.send"]
+description = "Autorizar Gmail pessoal do Aislan para a Bia consultar e preparar respostas, com envio confirmado."
+required = false
+[[config]]
+name = "wa_test_origin"
+type = "text"
+label = "Endereço HTTPS do servidor WAHA de testes"
+
+[[config]]
+name = "wa_test_group"
+type = "text"
+label = "ID do grupo Teste IA no WhatsApp"
+
+[[secret]]
+name = "WA_TEST_KEY"
+required = false
+expose = true
+description = "Chave do servidor WAHA da conta exclusiva de testes da Bia."

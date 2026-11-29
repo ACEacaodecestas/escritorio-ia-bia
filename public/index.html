@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b33">
+  <title>Escritório IA • ACE GEPE</title>
+  <link rel="stylesheet" href="/style.css?v=30">
+  <link rel="stylesheet" href="/premium-v31.css?v=31">
+  <link rel="stylesheet" href="/voice-v32.css?v=32">
+  <link rel="stylesheet" href="/office-v34.css?v=34">
+  <!-- O escritório 2D foi desativado: apenas Three.js 3D -->
+<link rel="stylesheet" href="/reports-v39.css?v=41">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="/wa-test.js?v=68" defer></script>
+<script src="/bia-router.js?v=68" defer></script>
+<script src="/bia-experience.js?v=53" defer></script>
+  <script src="/ace-query-v39.js?v=39" defer></script>
+  <script src="/ace-query-v43.js?v=44" defer></script>
+<script src="/app.js?v=67" defer></script>
+  <script src="/voice.js?v=62" defer></script>
+  <script src="/communications.js?v=34" defer></script>
+  <script src="/mailflow.js?v=53" defer></script>
+  <script src="/reportflow.js?v=53" defer></script>
+  <script src="/ace-control.js?v=42" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="/sources.js?v=53" defer></script>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+  <script type="module" src="/office3d.js?v=52"></script>
+  <!-- Interface 2D desativada definitivamente -->
+<style>
+#biaTalkingFace{position:absolute;inset:0;pointer-events:none;z-index:1}#biaTalkingFace[hidden]{display:none}
+#biaMonitorProgress{width:100%;height:.55em;accent-color:#32e2b9}
+#biaTextForm{display:flex;gap:.5rem;padding:.7rem}#biaTextForm input{min-width:0;flex:1;padding:.65rem;border-radius:.6rem}#biaTextForm button{background:#57edc7;color:#092537;border:0;border-radius:.6rem;padding:0 1rem;font-weight:700}
+#biaActivityText{white-space:pre-wrap;overflow-wrap:anywhere}#biaStudioSpeechText{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+</style></head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">✦</div><div><strong>ESCRITÓRIO <em>IA</em></strong><small>GEPE · Ação de Cestas / ACE</small></div></div>
+    <div class="top-actions"><span id="clock" class="clock"></span><span class="status-pill" id="statusPill"><span class="status-dot"></span> ACE desconectado</span><a class="top-link" href="https://aceacaodecestas.github.io/GEPE-controle-alimentos-/" target="_blank" rel="noopener noreferrer">Abrir ACE ↗</a></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-heading">PAINEL DE CONTROLE</div>
+      <button class="navlink active" data-nav="office"><span>▦</span> Escritório virtual</button>
+      <button class="navlink" data-nav="indicators"><span>▥</span> Indicadores ACE</button>
+      <button class="navlink" data-nav="reports"><span>▤</span> Relatórios</button>
+      <button class="navlink" data-nav="activity"><span>◷</span> Atividades</button>
+      <div class="sidebar-heading space">AGENTES DA EQUIPE</div>
+      <div id="agentLinks"></div>
+      <div class="sidebar-foot"><div class="mini-light">● AMBIENTE PROTEGIDO</div><span>O escritório consulta dados do ACE sem modificar lançamentos, cestas ou inventários.</span></div>
+    </aside>
+    <main class="main">
+      <div class="welcome"><div><p class="eyebrow">CENTRAL INTELIGENTE DE OPERAÇÕES</p><h1 id="pageTitle">Sua equipe está trabalhando no escritório 3D.</h1><p class="subtitle" id="pageSubtitle">Selecione um agente, faça uma pergunta ou conecte o ACE para usar os registros reais.</p></div><div class="welcome-right"><span class="live-dot"></span><span>ESCRITÓRIO ONLINE</span></div></div>
+
+<section id="biaExperience" class="bia-experience hidden" aria-live="polite">
+ <header class="bia-flow-top"><span class="bia-flow-icon">✦</span><div><small id="biaFlowEyebrow">BIA · ASSISTENTE EXECUTIVA</small><h2 id="biaFlowTitle">Atendimento em andamento</h2></div><button type="button" id="biaFlowClose" aria-label="Voltar ao escritório" title="Voltar ao escritório">✕</button></header>
+ <div class="bia-flow-steps" id="biaFlowSteps" aria-label="Etapas da tarefa">
+  <span data-step="1" class="active"><b>1</b><span id="biaStepLabel1">Destinatário</span></span>
+  <span data-step="2"><b>2</b><span id="biaStepLabel2">Assunto</span></span>
+  <span data-step="3"><b>3</b><span id="biaStepLabel3">Conteúdo</span></span>
+ </div>
+ <div class="bia-studio" id="biaFlowStudio" aria-label="Bia trabalhando no computador">
+  <img id="biaActivePortrait" src="/bia-premium.png?v=31" class="bia-studio-image" alt="Bia trabalhando no computador no escritório GEPE">
+  <canvas id="biaTalkingFace" class="bia-studio-image" aria-hidden="true" hidden></canvas>
+  <div id="biaListeningBadge" class="bia-listening-badge hidden" aria-live="polite"><span class="bia-sound-eq"><i></i><i></i><i></i><i></i></span><strong>OUVINDO VOCÊ</strong></div>
+  <div class="bia-studio-speech"><span class="bia-avatar-dot">✦</span><span id="biaStudioSpeechText">Aislan, estou à disposição.</span></div>
+  <div class="bia-monitor-overlay bia-screen-toward-user" role="status" aria-live="polite">
+    <div class="bia-screen-header"><span aria-hidden="true">✦</span><strong id="biaMonitorTitle">Atendimento da Bia</strong></div>
+    <div class="bia-screen-line"><span class="bia-screen-status-dot"></span><span id="biaMonitorLine1">Recebendo solicitação...</span></div>
+    <div class="bia-screen-line"><span class="bia-screen-status-dot"></span><span id="biaMonitorLine2">Aguardando informações</span></div>
+    <progress id="biaMonitorProgress" max="100" value="0" aria-label="Progresso da tarefa"></progress><div class="bia-screen-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  </div>
+ </div>
+ <div id="biaVisualProgress" class="bia-visual-progress" aria-live="polite">
+   <div class="bia-progress-heading">
+     <span class="bia-progress-icon" aria-hidden="true">✉</span>
+     <strong id="biaVisualProgressTitle">Bia está preparando sua atividade</strong>
+   </div>
+   <div class="bia-progress-row"><div class="bia-visual-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Andamento das etapas"><span id="biaVisualProgressBar"></span></div><strong id="biaProgressPercent">0%</strong></div>
+   <p id="biaVisualProgressState">Aguardando sua fala</p>
+   <button type="button" data-task-cancel class="bia-cancel-activity">✕ Cancelar atividade e voltar ao escritório</button>
+ </div>
+ <button type="button" id="biaSubjectDone" class="bia-cancel-activity hidden">Concluir assunto</button><form id="biaTextForm"><input id="biaTextInput" aria-label="Escrever para Bia" placeholder="Escreva para a Bia…" required><button>Enviar</button></form>
+ <button type="button" id="biaOpenWhatsAppDraft" class="bia-cancel-activity">Preparar envio ao Grupo teste IA</button>
+ <section id="biaFlowActivity" class="bia-flow-activity">
+  <span class="bia-flow-activity-icon">ⓘ</span><div><h3 id="biaActivityTitle">Bia está organizando sua solicitação</h3><p id="biaActivityText">Pode continuar falando. Estou acompanhando cada etapa.</p><div id="biaTaskLoading" class="bia-loading-track hidden" aria-label="Processando solicitação"><span></span></div></div>
+ </section>
+ <section class="bia-captured-data" id="biaCapturedData"><h3 id="biaCapturedHeading">O que já registramos:</h3><dl><div><dt id="biaFieldLabel1">Destinatário</dt><dd id="biaCaptured1">Aguardando sua fala...</dd></div><div><dt id="biaFieldLabel2">Assunto</dt><dd id="biaCaptured2">Aguardando sua fala...</dd></div><div><dt id="biaFieldLabel3">Conteúdo</dt><dd id="biaCaptured3">Aguardando sua fala...</dd></div></dl><p id="biaFlowHint">O e-mail completo só aparecerá para revisão quando você disser “pronto, terminei”.</p></section>
+ <section id="biaReportReady" class="bia-report-ready hidden" aria-label="Relatório original pronto">
+  <div class="bia-ready-intro"><span class="bia-ready-icon">✓</span><div><small class="bia-ready-eyebrow">BIA · RELATÓRIO OFICIAL DO ACE</small><h2 id="biaReportReadyTitle">Relatório gerado com sucesso</h2><p id="biaReportReadySubtitle">O arquivo está pronto para sua conferência.</p></div></div>
+  <div class="bia-ready-conversation"><span class="bia-small-portrait">👩🏻‍💼</span><blockquote id="biaReportReadySpeech">Aislan, relatório pronto. O que devo fazer?</blockquote></div>
+  <div class="bia-document-card"><div class="bia-paper"><div class="bia-paper-header">GEPE · ACE</div><i class="bia-paper-stroke"></i><strong>Relatório Oficial de Movimentações</strong><small>Ação de Cestas / ACE</small><span class="bia-paper-decoration">✦</span></div><div class="bia-document-meta"><strong>Relatório Geral de Movimentações</strong><small>Gerado pelo ACE original</small><span id="biaReportPeriod">Período: —</span><span id="biaReportSignatureState">Assinatura pendente</span><span id="biaReportFileState">Prévia completa para conferência</span></div></div>
+  <div class="bia-ready-actions"><button type="button" id="biaReportView" class="bia-action-primary">◉ Visualizar relatório</button><button type="button" id="biaReportSign">✍ Assinar</button><button type="button" id="biaReportEmail">✉ Enviar por Gmail</button><button type="button" id="biaReportWhatsApp">◉ Enviar por WhatsApp</button><button type="button" id="biaReportDownload" class="bia-action-wide">↓ Baixar PDF</button></div>
+  <p class="bia-ready-note">A assinatura precisa ser feita por você e validada pelo ACE. Nenhum envio é realizado sem sua confirmação.</p>
+ </section>
+ <button type="button" id="biaFlowMicInline" class="bia-flow-inline-mic">🎙️ Falar com Bia</button>
+</section>
+      <section id="officeSection">
+        <div class="section-title"><h2>Escritório inteligente em 3D</h2><span>CLIQUE NOS AGENTES PARA CONVERSAR</span></div>
+        <div class="office3d-wrap" id="office3d">
+          <canvas id="office3dCanvas" aria-label="Escritório 3D interativo com seis agentes, setores e copa"></canvas>
+          <div class="scene-gradient"></div>
+          <div class="scene-top">
+            <div class="scene-title"><b class="scene-live">● AO VIVO</b><strong>ESCRITÓRIO 3D</strong><small>Centro de operações GEPE</small></div>
+            <div class="scene-mobile-tools">
+              <button type="button" id="sceneControlsToggle" aria-expanded="false" aria-controls="sceneCameraControls" title="Abrir controles de câmera">☰ <span>Controles</span></button>
+            </div>
+            <div class="scene-kpis"><span>🏢 6 setores</span><span>👥 6 agentes</span><span>☕ Copa fechada</span><span id="sceneLightingStatus">☀️ Iluminação automática</span></div>
+          </div>
+          <div class="scene-camera" id="sceneCameraControls">
+            <button type="button" id="voiceSettingsOpen" title="Escolher vozes dos agentes">🎙️ <span>Vozes dos agentes</span></button>
+            <button type="button" id="sceneFree" title="Percorrer o escritório sem acompanhar agente">✥ <span>Modo livre</span></button>
+            <button type="button" id="sceneZoomIn" title="Aproximar câmera">＋ <span>Zoom +</span></button>
+            <button type="button" id="sceneZoomOut" title="Afastar câmera">－ <span>Zoom −</span></button>
+            <button type="button" id="sceneFocus" aria-pressed="false" title="Deixar o escritório com menos painéis">◎ <span>Modo foco</span></button>
+            <button type="button" id="sceneTourMobile" title="Passear automaticamente pelo escritório">▶ <span>Passeio</span></button>
+            <button type="button" id="scenePauseMobile" title="Pausar ou retomar movimentação dos agentes">Ⅱ <span>Pausar</span></button>
+            <button type="button" id="sceneFullscreen" title="Expandir a visualização do escritório">⛶ <span>Tela cheia</span></button>
+            <button id="camIso" class="selected" title="Vista isométrica">◈ <span>3D</span></button>
+            <button id="camTop" title="Planta superior">▦ <span>Planta</span></button>
+            <button id="camFront" title="Vista frontal">▤ <span>Frente</span></button>
+            <button id="camFollow" title="Seguir personagem">◎ <span>Seguir</span></button>
+          </div>
+          <div class="scene-agent-card">
+            <button type="button" id="sceneAgentClose" class="scene-agent-close" aria-label="Fechar cartão do agente">✕</button>
+            <div class="scene-agent-head"><span id="sceneAgentIcon">👩🏽‍💼</span><div><small>ATENDIMENTO</small><strong id="sceneAgentName">Helena</strong><span id="sceneAgentStatus">Na coordenação · trabalhando</span></div></div>
+            <div class="scene-agent-buttons">
+              <button id="sceneChat">💬 Conversar</button>
+              <button id="sceneRoutine">☕ Ver rotina</button>
+            </div>
+          </div>
+          <div id="sceneTaskCard" class="scene-task-card hidden" aria-live="polite"><span class="scene-task-indicator">● BIA ATENDENDO</span><strong id="sceneTaskTitle"></strong><small id="sceneTaskStatus"></small><p id="sceneTaskResult"></p></div>
+          <div class="scene-bottom">
+            <span>🖱️ Arraste para girar · Role para aproximar · Clique em um agente</span>
+            <div class="scene-bottom-buttons"><button id="sceneTour" title="Passeio automático">▶ Passeio</button><button id="scenePause" title="Pausar os movimentos">Ⅱ Pausar</button></div>
+          </div>
+          <div class="scene-fullscreen-voice" id="sceneFullscreenVoice" aria-label="Atendimento por voz em tela cheia">
+            <button type="button" id="sceneVoiceMic" class="voice-mic" aria-label="Falar com Bia" aria-pressed="false">🎙️ <span id="sceneVoiceMicText">Falar com Bia</span></button>
+            <strong id="sceneVoiceStatus" role="status" aria-live="polite">Toque para falar</strong>
+            <button type="button" id="sceneVoiceSound" class="voice-sound" aria-label="Alternar som">🔊</button>
+          </div>
+          <div id="sceneLoading" class="scene-loading"><div class="scene-spinner"></div><strong>Preparando o escritório 3D...</strong><span>Ambientes, personagens e animações</span></div>
+        </div>
+        <div class="office-legend"><span><i class="legend-green"></i> 6 agentes disponíveis</span><span>● Indicadores atualizados sob demanda</span><span>🔒 Apenas leitura do ACE</span></div>
+      </section>
+      <section id="indicatorsSection" class="hidden">
+        <div class="section-title"><h2>Indicadores operacionais do ACE</h2><span id="dataUpdated">AGUARDANDO CONEXÃO</span></div>
+        <div class="filterbar"><label>Período <select id="period"><option value="30">Últimos 30 dias</option><option value="7">Últimos 7 dias</option><option value="month">Este mês</option><option value="all">Todo o período</option></select></label><button id="refreshBtn" class="button-primary">↻ Atualizar dados</button></div>
+        <div class="kpis"><div class="kpi"><span>📥 ALIMENTOS RECEBIDOS</span><strong id="kEntries">—</strong><small>unidades registradas</small></div><div class="kpi"><span>📤 ALIMENTOS SAÍDOS</span><strong id="kOutputs">—</strong><small>unidades registradas</small></div><div class="kpi"><span>🧺 CESTAS DISTRIBUÍDAS</span><strong id="kBaskets">—</strong><small>cestas no período</small></div><div class="kpi"><span>⚠️ PERDAS</span><strong id="kLosses">—</strong><small>unidades descartadas</small></div></div>
+        <div class="insight-grid"><div class="panel"><h3>Destinos das cestas</h3><div id="destinations" class="barlist empty">Conecte o ACE para exibir os dados reais.</div></div><div class="panel"><h3>Principais perdas</h3><div id="losses" class="barlist empty">Conecte o ACE para exibir os dados reais.</div></div></div>
+        <div class="notice"><strong>Como os números são calculados:</strong> apenas registros lidos do Supabase com sua conta ACE. Os totais refletem os registros disponíveis à sua autorização, o período escolhido e as tabelas consultadas. Entradas e saídas são contagens de unidades, não de cestas.</div>
+      </section>
+      <section id="reportsSection" class="hidden"><div class="section-title"><h2>Relatórios e consultas</h2><span>BASEADOS EM REGISTROS REAIS</span></div><div class="panel report-panel"><h3>📋 Relatório Geral OFICIAL do ACE</h3><p>Mesmo gerador do ACE do vídeo: período exato, presença, entradas, saídas, perdas, ajustes, assinatura e exportações PDF/Word/Excel, conforme os registros e permissões do seu login.</p><button type="button" id="aceOpenOfficialMain" class="button-primary">Pedir relatório oficial à Bia</button></div><div class="panel report-panel ace-summary-legacy hidden"><div class="report-icon">▤</div><h3>Resumo gerencial ACE</h3><p>Consolida entradas, saídas, perdas, cestas distribuídas, destinos e saldo de cestas montadas disponível, quando informado pelo ACE.</p><button id="generateReport" class="button-primary">Gerar relatório da conexão</button><pre id="reportPreview" class="report-preview">Faça login no ACE para gerar o primeiro relatório.</pre><button class="button-ghost" id="downloadReport" disabled>↓ Baixar relatório CSV</button></div></section>
+      <section id="activitySection" class="hidden"><div class="section-title"><h2>Histórico desta sessão</h2><span>ATIVIDADES LOCAIS</span></div><div id="activityLog" class="activity-log"><div class="no-activity">As consultas realizadas nesta sessão aparecerão aqui.</div></div></section>
+    </main>
+    <aside class="assistant-panel">
+      <div class="assistant-head"><div class="agent-photo" id="agentAvatar">👩🏻‍💼</div><div><strong id="agentName">Bia · Recepção</strong><span id="agentJob">Sua assistente principal</span></div><div class="online-indicator"></div></div>
+      <div class="connection-card"><div class="connection-top"><strong>🔐 Conexão ACE</strong><span id="connectionState">Desconectado</span></div><div id="loginForm" class="login-form"><label>E-mail de acesso ao ACE<input id="aceEmail" type="email" autocomplete="username" placeholder="Seu e-mail cadastrado"></label><label>Senha do ACE<input id="acePassword" type="password" autocomplete="current-password" placeholder="Sua senha"></label><button class="button-primary full" id="loginBtn">Conectar ao ACE</button><small>Login direto no Supabase do ACE. Não armazenamos sua senha no escritório.</small></div><div id="connectedBox" class="hidden connected-box"><span id="connectedEmail"></span><div class="connection-row"><button id="syncBtn" class="button-secondary">↻ Sincronizar</button><button id="logoutBtn" class="button-ghost">Sair</button></div></div></div>
+      <div class="chat-title">CONVERSAR COM A EQUIPE <span id="chatMode">CONSULTAS E IA</span></div>
+      <div class="messages" id="messages" aria-live="polite"><div class="message bot">Oi, Aislan! Estou aqui. Pode falar comigo pelo microfone.</div></div>
+      <div class="quick-actions"><button data-ask="Bia, quantas cestas foram distribuídas nos últimos 30 dias?">🧺 Cestas</button><button data-ask="Bia, quais os destinos das cestas?">📍 Destinos</button><button data-ask="Bia, quais os alimentos com mais perdas?">⚠️ Perdas</button><button data-ask="Bia, gere um resumo gerencial do ACE.">📊 Resumo</button><button id="emailDraftQuick" type="button">✉ Escrever e-mail</button><button id="emailReplyQuick" type="button">↩️ Responder e-mail</button><button id="waReportQuick" type="button">🟢 Relatório no WhatsApp</button><button id="waConfigQuick" type="button">⚙ Meu WhatsApp</button><button id="emailInboxQuick" type="button">📨 Abrir Gmail</button><button id="sourceEmailQuick" type="button">📬 Monitorar e-mails</button><button id="sourceAPSQuick" type="button">💬 Grupo APS</button></div>
+      <div class="voice-dock" id="voiceDock">
+        <button class="voice-mic" type="button" id="voiceMic" aria-label="Falar com Bia ou chamar um agente pelo nome" aria-pressed="false">🎙️ <span id="voiceMicText">Falar com Bia</span></button>
+        <div class="voice-info"><strong id="voiceStatus">Toque para falar</strong><small>Diga “Bia”, “Clara”, “Nina”, “Lia”, “Nexo” ou “Helena”</small></div>
+        <button type="button" class="voice-ace" id="voiceAce" aria-label="Conectar ao ACE" title="Abrir conexão do ACE">🔐 ACE</button>
+        <button type="button" class="voice-sound" id="voiceSound" aria-label="Desativar respostas faladas" aria-pressed="true" title="Respostas faladas ativadas">🔊</button>
+      </div>
+      <form id="chatForm" class="composer"><input id="chatInput" maxlength="600" placeholder="Bia, quero um relatório..." autocomplete="off"><button type="submit" title="Enviar mensagem">➤</button></form>
+      <div class="privacy-note">O ACE continua somente leitura. E-mails e respostas para o grupo exigem sua revisão e confirmação; os recursos de acompanhamento só funcionam com mensagens autorizadas. <a href="https://hatchable.com/console/projects/escritorio-ia-ace/ai?gate=1" target="_blank" rel="noopener noreferrer">🧠 Ativar IA avançada</a></div>
+    </aside>
+  </div>
+</div>
+<div class="email-backdrop hidden" id="voiceSettingsBackdrop" role="presentation">
+ <section class="email-modal voice-settings-modal" role="dialog" aria-modal="true" aria-labelledby="voiceSettingsTitle">
+  <header class="email-modal-head"><div><small>ESCRITÓRIO IA GEPE · VOZES</small><h2 id="voiceSettingsTitle">Vozes dos agentes</h2></div><button type="button" id="voiceSettingsClose" aria-label="Fechar">✕</button></header>
+  <div class="email-body">
+   <p>Bia, Clara, Nina, Lia e Helena usam vozes femininas. O Nexo mantém a voz masculina original.</p>
+   <label>Voz do Nexo <select id="maleVoiceSelect" aria-label="Voz masculina"></select></label>
+   <button id="voiceTestMale" type="button" class="button-secondary">🔊 Testar voz do Nexo</button>
+   <label>Voz das atendentes <select id="femaleVoiceSelect" aria-label="Voz feminina"></select></label>
+   <button id="voiceTestFemale" type="button" class="button-secondary">🔊 Testar voz da Bia</button>
+   <p id="voiceSettingsStatus" role="status" aria-live="polite">Carregando vozes disponíveis no seu dispositivo...</p>
+   <p class="ace-small-note">As vozes dependem do sistema de texto para fala do celular. A escolha fica salva somente neste navegador.</p>
+  </div>
+ </section>
+</div>
+<div class="email-backdrop hidden" id="emailBackdrop" role="presentation">
+   <section class="email-modal" role="dialog" aria-modal="true" aria-labelledby="emailTitle">
+     <header class="email-modal-head"><div><small>ASSISTENTE BIA · CORRESPONDÊNCIA</small><h2 id="emailTitle">Preparar e-mail</h2></div><button type="button" id="emailAlwaysMic" class="email-always-mic" aria-label="Falar com Bia">🎙️ Falar</button><button type="button" id="emailClose" aria-label="Fechar">✕</button></header>
+     <div class="email-body">
+       <label>Destinatário <input id="emailTo" type="email" inputmode="email" autocomplete="email" placeholder="exemplo@dominio.com"></label>
+       <label>Assunto <input id="emailSubject" type="text" maxlength="170" placeholder="Assunto do e-mail"></label>
+       <label>O que você quer comunicar?
+          <textarea id="emailInstruction" rows="2" placeholder="Ex.: avise que a reunião foi transferida para sexta-feira"></textarea>
+       </label>
+       <label id="emailOriginalBox" class="hidden">E-mail recebido (cole aqui para a Bia preparar a resposta)
+         <textarea id="emailOriginal" rows="4" placeholder="Cole o e-mail original. Nada será enviado automaticamente."></textarea>
+       </label>
+       <button type="button" class="button-secondary" id="emailGenerate">✍ Bia, redigir mensagem</button>
+       <label>Mensagem preparada
+         <textarea id="emailBody" rows="7" placeholder="A Bia escreverá uma sugestão aqui; revise antes de enviar."></textarea>
+       </label>
+       <div class="email-dictation"><button id="emailDictate" type="button" class="button-secondary">🎙️ Ditar assunto e mensagem</button> <button id="emailTalkBia" type="button" class="button-secondary">🎙️ Falar com Bia</button><span id="emailDictationStatus">Diga “assunto ... mensagem ...” ou dite apenas o texto.</span></div>
+       <p class="email-security">🔒 Bia prepara o texto. O envio é realizado no seu aplicativo de e-mail, somente após sua confirmação.</p>
+     </div>
+     <footer class="email-modal-actions">
+       <button type="button" id="emailCopy" class="button-secondary">📋 Copiar texto</button>
+       <button type="button" id="emailLaunch" class="button-primary">✉ Abrir no aplicativo de e-mail</button>
+       <button type="button" id="emailSendGmail" class="button-primary">📨 Enviar pelo Gmail</button>
+     </footer>
+   </section>
+ </div>
+ <div class="email-backdrop hidden" id="waBackdrop" role="presentation">
+  <section class="email-modal wa-modal" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+    <header class="email-modal-head"><div><small>ASSISTENTE BIA · WHATSAPP</small><h2 id="waTitle">Enviar para meu WhatsApp</h2></div><button id="waClose" type="button" aria-label="Fechar">✕</button></header>
+    <div class="email-body">
+      <label>Meu número com DDD
+        <input id="waPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ex.: 85 9XXXX-XXXX">
+      </label>
+      <small class="wa-note">Número brasileiro: o sistema adiciona +55 automaticamente. Fica salvo somente neste navegador.</small>
+      <label>Mensagem ou relatório
+        <textarea id="waMessage" rows="7" placeholder="A Bia colocará aqui os dados do ACE que você pediu."></textarea>
+      </label>
+      <p class="email-security" id="waHint">O WhatsApp abrirá com a mensagem pronta. Você confirma o envio no aplicativo. Relatórios longos também podem ser compartilhados como arquivo de texto.</p>
+    </div>
+    <footer class="email-modal-actions wa-actions">
+      <button type="button" id="waSave" class="button-secondary">Salvar número</button>
+      <button type="button" id="waShare" class="button-secondary">Compartilhar arquivo</button>
+      <button type="button" id="waOpen" class="button-primary">🟢 Abrir WhatsApp</button>
+    </footer>
+  </section>
+</div>
+<div class="email-backdrop hidden" id="sourcesBackdrop">
+  <section class="email-modal source-modal" role="dialog" aria-modal="true" aria-labelledby="sourcesTitle">
+    <header class="email-modal-head">
+      <div><small>GEPE • CENTRAL DE MENSAGENS</small><h2 id="sourcesTitle">Acompanhamento de mensagens</h2></div>
+      <button id="sourcesClose" type="button" aria-label="Fechar">✕</button>
+    </header>
+    <div class="source-tabs">
+      <button type="button" id="sourcesEmailTab">📬 Caixa de entrada</button>
+      <button type="button" id="sourcesAPSTab">💬 Grupo APS</button>
+    </div>
+    <div class="email-body source-content">
+      <section id="sourceEmailSection">
+        <strong>Gmail • Caixa de entrada da Bia</strong>
+        <p id="gmailConnectionStatus" class="source-warning">Verificando conexão autorizada com o Gmail...</p>
+        <div class="source-actions">
+          <button type="button" id="gmailRefresh" class="button-secondary">🔄 Atualizar caixa de entrada</button>
+          <button type="button" id="sourcesOpenGmail" class="button-secondary">Abrir Gmail</button>
+        </div>
+        <p id="gmailCheckedAt" class="source-updated">Nenhuma consulta realizada.</p>
+        <div class="gmail-results" id="gmailMessages" aria-live="polite">As mensagens aparecerão aqui após a primeira consulta. A Bia pode mostrar remetente, destinatário, assunto, data e um resumo.</div>
+        <p class="source-warning">A consulta é somente leitura. Respostas são preparadas para revisão; este painel não envia mensagens automaticamente. A atualização ocorre enquanto a página estiver aberta.</p>
+      </section>
+      <section id="sourceAPSSection" class="hidden">
+        <strong>APS Líderes Galpão de Alimentos</strong>
+        <p class="source-warning">Leitura em tempo real não conectada. Importe um arquivo TXT exportado do WhatsApp, sem mídia. A Bia trabalhará somente com as mensagens importadas nesta sessão.</p>
+        <label class="source-upload">Importar conversa (.txt)
+          <input type="file" id="apsFile" accept=".txt,text/plain"/>
+        </label>
+        <p id="apsUpdated" class="source-updated">Nenhuma conversa importada.</p>
+        <div class="source-summary" id="apsSummary">Após importar, a Bia mostrará a movimentação, participantes e assuntos recentes.</div>
+        <label>O que deseja responder ao grupo?
+          <textarea id="apsInstruction" rows="3" placeholder="Ex.: agradeça a equipe e confirme a montagem de amanhã"></textarea>
+        </label>
+        <button type="button" id="apsDraft" class="button-secondary">✍ Bia, preparar resposta</button>
+        <label>Resposta preparada
+          <textarea id="apsReply" rows="4" placeholder="Revise antes de publicar no grupo."></textarea>
+        </label>
+        <div class="source-actions">
+          <button type="button" id="apsCopy" class="button-secondary">📋 Copiar resposta</button>
+          <button type="button" id="apsOpenWhatsApp" class="button-primary">Abrir WhatsApp</button>
+        </div>
+        <p class="source-warning">O WhatsApp abrirá sem selecionar automaticamente o grupo. Escolha “APS Líderes Galpão de Alimentos”, cole e confirme o envio. Nada é enviado pelo escritório.</p>
+      </section>
+    </div>
+  </section>
+</div>
+
+<div class="email-backdrop hidden" id="reportBackdrop" role="presentation">
+ <section class="email-modal report-modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+   <header class="email-modal-head"><div><small>ASSISTENTE BIA • ACE</small><h2 id="reportTitle">Prévia gerencial simplificada (não oficial)</h2></div><button type="button" id="reportClose" aria-label="Fechar">✕</button></header>
+   <div class="email-body">
+     <p class="report-disclaimer">Este resumo simplificado NÃO é o relatório oficial mostrado no vídeo e NÃO inclui todas as seções e a assinatura. Para o relatório verdadeiro, use o botão “Abrir relatório OFICIAL no ACE com assinatura” abaixo.</p>
+     <div class="report-filters">
+       <label>Data inicial <input type="date" id="reportFrom"></label>
+       <label>Data final <input type="date" id="reportTo"></label>
+       <label>Conteúdo <select id="reportCategory"><option value="all">Todas as movimentações</option><option value="entries">Entradas</option><option value="outputs">Saídas</option><option value="losses">Perdas</option><option value="withdrawals">Cestas retiradas</option><option value="foodStock">Estoque de alimentos</option></select></label>
+     </div>
+     <button id="reportGenerate" type="button" class="button-secondary">📊 Gerar relatório com essas datas</button>
+     <div id="reportStatus" class="source-updated">Solicite o período para preparar o documento.</div>
+     <div id="reportPreviewNew" class="source-summary report-preview">Nenhum relatório gerado nesta sessão.</div>
+     <div class="report-actions">
+       <button type="button" id="reportPDF" class="button-secondary">📄 PDF</button>
+       <button type="button" id="reportWord" class="button-secondary">📝 Word</button>
+       <button type="button" id="reportExcel" class="button-secondary">📊 Excel</button>
+     </div>
+     <label>Arquivo para enviar ao grupo APS
+       <select id="reportFormat"><option value="pdf">PDF</option><option value="doc">Word (.doc)</option><option value="xlsx">Excel (.xlsx)</option></select>
+     </label>
+     <button type="button" id="reportShare" class="button-primary">🟢 Compartilhar com o WhatsApp</button>
+     <div class="report-gmail-panel">
+       <label>Destinatário do relatório por Gmail
+         <input id="reportGmailRecipient" type="email" autocomplete="email" placeholder="email@dominio.com">
+       </label>
+       <button type="button" id="reportGmailSend" class="button-primary">✉️ Enviar PDF deste período pelo Gmail</button>
+       <small>Somente após sua confirmação. O e-mail leva o relatório desta categoria e dessas datas como anexo.</small>
+     </div>
+     <p class="source-warning">No celular, selecione o grupo APS Líderes Galpão de Alimentos no menu de compartilhamento e confirme o envio. A Bia não pode publicar automaticamente no grupo pessoal existente.</p>
+     <button type="button" id="reportOriginal" class="button-primary">📋 Abrir relatório OFICIAL no ACE com assinatura</button>
+   </div>
+ </section>
+</div>
+
+<div class="email-backdrop hidden" id="aceOfficialBackdrop" role="presentation">
+<section class="email-modal ace-official-modal" role="dialog" aria-modal="true" aria-labelledby="aceOfficialTitle">
+  <header class="email-modal-head"><div><small>BIA · RELATÓRIO OFICIAL DO ACE</small><h2 id="aceOfficialTitle">Relatório geral de movimentações</h2></div><button id="aceOfficialClose" type="button" aria-label="Fechar">✕</button></header>
+  <div class="ace-official-body">
+    <div class="report-filters" id="aceReportDates">
+      <label>Data inicial <input type="date" id="aceOfficialStart" value="2026-11-14"></label>
+      <label>Data final <input type="date" id="aceOfficialEnd" value="2026-11-18"></label>
+    </div>
+    <button type="button" id="aceOfficialGenerate" class="button-secondary">📋 Pedir relatório original à Bia</button>
+    <div id="aceOfficialStatus" class="source-updated" role="status" aria-live="polite">A Bia utilizará os registros do ACE, respeitando seu login e o período solicitado.</div>
+    <section id="aceReportPreviewBox" class="hidden">
+      <h3>Relatório completo — prévia para conferência</h3>
+      <div id="acePreviewLoadState" class="ace-preview-loading" role="status" aria-live="polite">Carregando relatório completo do ACE…</div>
+      <iframe id="aceReportPreviewFrame" title="Prévia do relatório oficial ACE" class="ace-report-preview" sandbox="allow-same-origin" referrerpolicy="no-referrer"></iframe>
+      <div class="ace-sign-box">
+        <h3>✍️ Sua assinatura</h3>
+        <p>Assine aqui com o dedo ou a caneta. A rubrica será verificada pelas mesmas regras do ACE original.</p>
+        <canvas id="aceBiaSignature" aria-label="Área para desenhar sua assinatura" width="720" height="175"></canvas>
+        <div class="ace-official-controls"><button type="button" id="aceClearSignature" class="button-secondary">Limpar assinatura</button><button type="button" id="aceValidateSignature" class="button-primary">Validar minha assinatura</button></div>
+        <div id="aceSignatureStatus" role="status" aria-live="polite">Aguardando sua assinatura.</div>
+      </div>
+      <div id="aceReportReadyActions" class="hidden">
+        <h3>Arquivo do relatório assinado</h3>
+        <div class="ace-official-controls">
+          <button type="button" id="aceOriginalPDF" class="button-secondary">📄 PDF</button>
+          <button type="button" id="aceOriginalWord" class="button-secondary">📝 Word</button>
+          <button type="button" id="aceOriginalExcel" class="button-secondary">📊 Excel</button>
+        </div>
+      </div>
+    </section>
+    <div class="ace-official-controls">
+      <button type="button" id="aceModalTalk" class="button-primary">🎙️ Falar com Bia</button>
+      <button type="button" id="aceModalSound" class="button-secondary">🔊</button>
+    </div>
+    <div id="aceSignedFileStatus" class="source-updated">Nenhum arquivo exportado.</div>
+    <div id="aceShareBox" class="hidden">
+      <label>Destinatário do Gmail <input id="aceReportRecipient" type="email" autocomplete="email" placeholder="email@dominio.com"></label>
+      <label>Assunto <input id="aceReportSubject" type="text" value="Relatório ACE GEPE assinado"></label>
+      <label>Mensagem <textarea id="aceReportEmailMessage" rows="3">Olá,
+
+Segue em anexo o relatório oficial ACE GEPE assinado, conforme solicitado.
+
+Atenciosamente,
+Aislan</textarea></label>
+      <label class="ace-sign-confirm"><input id="aceReportConfirmedSigned" type="checkbox"> Conferi o arquivo e confirmo que ele contém minha assinatura.</label>
+      <div class="ace-official-controls">
+        <button type="button" id="aceReportSendGmail" class="button-primary">📧 Enviar pelo Gmail</button>
+        <button type="button" id="aceReportWhatsApp" class="button-primary">🟢 Compartilhar no WhatsApp</button>
+      </div>
+    </div>
+    <p class="ace-small-note">A Bia não envia mensagens sem sua confirmação. No WhatsApp, escolha o grupo APS Líderes Galpão de Alimentos no compartilhamento do celular.</p>
+  </div>
+</section>
+</div>
+<iframe id="aceOriginalFrame" class="ace-headless-frame" title="Serviço interno de relatórios ACE" src="https://aceacaodecestas.github.io/GEPE-controle-alimentos-/?bia=1&bridge=42" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>
+<div id="biaOverlayDock" class="bia-overlay-dock" aria-label="Atendimento por voz da Bia"><button type="button" id="biaOverlayMic" class="bia-voice-primary" aria-label="Falar com Bia" aria-pressed="false">🎙️ <span id="biaOverlayMicText">Falar com Bia</span></button><strong id="biaOverlayVoiceStatus" role="status" aria-live="polite">Atendendo: Bia</strong><span class="bia-voice-ace">● ACE</span><button type="button" id="biaOverlaySound" class="bia-voice-sound" aria-label="Alternar áudio">🔊</button></div>
+<script src="/task-lifecycle-v34.js?v=39" defer></script>
+</body></html>

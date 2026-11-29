@@ -1,0 +1,92 @@
+/* Escritório 2D premium — preserva a lógica real de agentes/ACE/voz e permite voltar ao 3D. */
+#officeModeSwitch{appearance:none;border:1px solid #c3f3ee;background:linear-gradient(135deg,#194866,#0e324e);color:#e8fffa;box-shadow:0 4px 14px #07354b55;border-radius:11px;padding:10px 13px;font-size:12px;font-weight:900;white-space:nowrap;pointer-events:auto;cursor:pointer;min-height:39px}
+#officeModeSwitch:focus-visible,.office2d button:focus-visible{outline:3px solid #55edc7;outline-offset:2px}
+.office2d-active #office3dCanvas{opacity:0;visibility:hidden;pointer-events:none}
+.office2d-active .scene-agent-card,.office2d-active .scene-bottom,.office2d-active .scene-camera,.office2d-active .scene-task-card{display:none!important}
+.office2d-active #sceneControlsToggle{display:none!important}
+@media(max-width:670px){.office2d-active.office3d-wrap{height:calc(100svh - 295px)!important;min-height:460px!important;max-height:700px!important}}
+.office2d-active .scene-top{z-index:8}
+.office2d-active .scene-top .scene-title strong{display:none}
+.office2d-active .scene-top .scene-title small{display:none}
+.office2d-active .scene-top .scene-kpis{display:none}
+.office2d{--o2-accent:#27cfa5;display:none;position:absolute;inset:0;z-index:3;padding:62px clamp(10px,2.1vw,24px) 20px;background:radial-gradient(ellipse at 30% 7%,#e9f8fa 0%,#d8eaf0 47%,#c5dfe9 90%);color:#153149;font-family:Inter,"Segoe UI",Arial,sans-serif;flex-direction:column;gap:11px;isolation:isolate}
+.office2d::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,transparent 97%,#a9d1de35 97%),linear-gradient(#dbe9f2aa 97%,transparent 97%);background-size:38px 38px;opacity:.24}
+.office2d-active .office2d{display:flex}
+.o2-headline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 5px;color:#17364d;flex:0 0 auto;min-height:42px}
+.o2-headline>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.o2-headline strong{font-size:12px;letter-spacing:1.7px;font-weight:900}
+.o2-headline small{font-size:10px;color:#53768c;font-weight:600}
+.o2-bullet{height:8px;width:8px;display:inline-block;background:#25d6ae;border-radius:50%;box-shadow:0 0 0 4px #45d8b337}
+.o2-outline{display:none;background:#f6fcffb5;border:1px solid #80b8ca;color:#224a62;padding:8px 11px;border-radius:10px;font-size:11px;font-weight:800}
+.o2-scroll{min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:11px;flex:1;scrollbar-color:#75acc5 #d3e7ec;scrollbar-width:thin;padding:2px 4px 11px;overscroll-behavior:contain}
+.o2-room{position:relative;text-align:left;overflow:hidden;appearance:none;border:1px solid #c3d6dd;background:#edf7f6;border-radius:17px;cursor:pointer;min-width:0;box-shadow:0 5px 17px #1349671e;transition:border-color .2s,box-shadow .2s,transform .2s}
+.o2-room:active{transform:scale(.988)}
+.o2-room.o2-selected{border:2px solid #2fcfaa;box-shadow:0 0 0 3px #6ff0c55a,0 12px 25px #104a4a2b}
+.o2-feature{display:block;flex:0 0 auto;height:clamp(230px,32vw,315px);width:100%;background:#d8e4e5}
+.o2-feature-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;filter:saturate(1.03)}
+.o2-feature-shade{position:absolute;inset:0;background:linear-gradient(90deg,#08223fbd 0%,#08223f33 43%,transparent 70%),linear-gradient(0deg,#06273ccc 0%,transparent 40%)}
+.o2-sector-label{position:absolute;top:11px;left:12px;color:#fff;font-size:10px;font-weight:900;letter-spacing:.5px;text-shadow:0 2px 5px #173b4e}
+.o2-feature-badge{position:absolute;top:10px;right:11px;background:#0c7858df;color:#dfffee;padding:6px 9px;border-radius:16px;font-size:9px;font-weight:900;letter-spacing:1px;box-shadow:0 2px 9px #0a573b60}
+.o2-feature-text{position:absolute;left:14px;bottom:12px;display:flex;flex-direction:column;gap:2px;color:#fff;text-shadow:0 1px 4px #0b2538b0}
+.o2-feature-text strong{font-size:29px;letter-spacing:.2px;line-height:1.07;font-weight:900}
+.o2-feature-text small{font-size:11px;color:#e0f7ff;font-weight:700}
+.o2-feature-text>span{color:#79ffda;font-size:11px;font-weight:900;margin-top:4px}
+.o2-work-wave{display:flex;gap:3px;position:absolute;right:14px;bottom:14px;align-items:end;height:23px}
+.o2-work-wave i{display:block;width:4px;background:#6bf7cd;height:7px;border-radius:4px;animation:o2Wave 1.2s ease-in-out infinite}
+.o2-work-wave i:nth-child(2){animation-delay:.15s}.o2-work-wave i:nth-child(3){animation-delay:.3s}.o2-work-wave i:nth-child(4){animation-delay:.45s}
+.o2-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.o2-staff{display:block;height:168px;background:linear-gradient(145deg,#f6fcfc,#d9ecf1)}
+.o2-staff::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.5%,#d0e2e850 50%,transparent 50.5%),linear-gradient(0deg,#ddebf2 3px,transparent 3px);background-size:90px 100%;pointer-events:none}
+.o2-staff .o2-portrait{position:absolute;right:-2%;bottom:0;width:74%;height:94%;filter:drop-shadow(-5px 5px 9px #203d5460);transform:translateY(4px);transition:transform .26s}
+.o2-staff .o2-portrait svg{display:block;width:100%;height:100%;object-fit:cover}
+.o2-staff:hover .o2-portrait,.o2-staff.o2-selected .o2-portrait{transform:translateY(-1px)}
+.o2-staff .o2-id{position:absolute;left:0;right:0;bottom:0;min-height:47px;padding:9px 8px 7px;display:flex;flex-direction:column;gap:1px;background:linear-gradient(90deg,#0c2c45ee 0%,#102f49e5 52%,#102c4592 100%);color:white}
+.o2-id b{font-size:13px;font-weight:900;line-height:1.1}
+.o2-id small{font-size:9px;color:#d3eaf4;font-weight:650}
+.o2-work-dot{position:absolute;top:10px;right:11px;width:9px;height:9px;background:var(--staff-accent);border:2px solid white;border-radius:50%;box-shadow:0 0 8px var(--staff-accent)}
+.o2-bottom{flex:0 0 auto;background:linear-gradient(118deg,#10314e 0%,#1b4964 100%);border:1px solid #65bedb;border-radius:17px;box-shadow:0 10px 30px #14354a4a;padding:11px;display:flex;gap:10px;align-items:center;justify-content:space-between;color:#eefcff;min-height:87px}
+.o2-current{display:flex;align-items:center;gap:9px;min-width:0}
+.o2-avatar{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;overflow:hidden;border:2px solid #88e8c6;border-radius:14px;background:#f2fbfa;color:#196d5d;font-size:27px}
+.o2-avatar svg,.o2-avatar img{width:100%;height:100%;object-fit:cover}
+.o2-avatar img{object-position:26% 29%;transform:scale(2)}
+.o2-current div{display:flex;flex-direction:column;min-width:0}
+.o2-current small{color:#a4d6eb;letter-spacing:.9px;font-size:8px;font-weight:900}
+.o2-current strong{font-size:19px;line-height:1.2;font-weight:900}
+.o2-current div>span{color:#b5d8e2;font-size:10px;line-height:1.3;max-width:190px}
+.o2-buttons{display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap;justify-content:flex-end}
+.o2-buttons button{border:1px solid #8db8c9;background:#17415b;color:#f2ffff;border-radius:10px;padding:10px;font-weight:800;font-size:11px;min-height:37px}
+.o2-buttons .o2-primary{border-color:#98f3d5;background:linear-gradient(115deg,#91fada,#30deb0);color:#092e34}
+.o2-room.o2-busy .o2-work-dot{animation:o2Breathe .75s ease-in-out infinite}
+.o2-room.o2-busy .o2-portrait{animation:o2Type .3s ease-in-out infinite alternate}
+.o2-feature.o2-busy .o2-feature-photo{animation:o2Type 1.3s ease-in-out infinite alternate}
+.office2d.o2-listening .o2-feature-badge{background:#d52d46;color:#fff}
+.office2d.o2-listening .o2-feature-badge::after{content:" · OUVINDO"}
+.office2d.o2-listening .o2-feature-photo{filter:saturate(1.10)}
+@keyframes o2Breathe{50%{box-shadow:0 0 0 7px #69dfb060}}@keyframes o2Type{to{transform:translateY(-2px)}}@keyframes o2Wave{50%{height:20px}}
+@media(max-width:950px){.o2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.o2-feature{height:280px}}
+@media(max-width:670px){
+ .office2d{padding:59px 9px 91px;gap:8px}
+ .o2-headline{padding:0 3px;min-height:32px}
+ .o2-headline small{display:none}
+ .o2-headline strong{font-size:10px;letter-spacing:1.1px}
+ .o2-outline{padding:7px;font-size:10px}
+ .o2-scroll{gap:9px}
+ .o2-feature{height:clamp(230px,40vh,315px)}
+ .o2-feature-text strong{font-size:26px}
+ .o2-grid{gap:8px}
+ .o2-staff{height:158px;border-radius:13px}
+ .o2-staff .o2-portrait{width:85%;height:96%;right:-5%}
+ .o2-id b{font-size:12px}
+ .o2-id small{font-size:9px}
+ .o2-bottom{padding:8px;min-height:68px;border-radius:13px;gap:6px}
+ .o2-avatar{width:44px;height:44px;flex-basis:44px;border-radius:10px}
+ .o2-current{gap:6px}
+ .o2-current strong{font-size:15px}
+ .o2-current div>span{max-width:130px;font-size:9px}
+ .o2-current small{font-size:7px;letter-spacing:.1px}
+ .o2-buttons{gap:4px}
+ .o2-buttons button{font-size:9px;padding:7px 8px;min-height:36px}
+ #officeModeSwitch{padding:8px;font-size:11px}
+ .o2-feature-photo{object-position:42% 50%}
+}
+@media(prefers-reduced-motion:reduce){.office2d *,#officeModeSwitch{animation:none!important;transition:none!important}}

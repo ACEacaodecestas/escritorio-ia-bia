@@ -1,0 +1,124 @@
+/* Escritório IA — identidade visual premium v31. Proporções adaptadas aos layouts aprovados. */
+:root{--mint:#58f1c6;--line:#6daac9;--navy:#071c33}
+body{background:radial-gradient(ellipse at 52% 15%,#123a59 0%,#061b30 46%,#051426 100%);color:#f5fbff}
+.topbar{background:linear-gradient(130deg,#0c2643,#071a30);border-color:#346587}
+.brand-mark{background:linear-gradient(135deg,#17a87b,#00634e);border:3px solid #ddfff6;box-shadow:0 0 24px #43eeb068}
+.brand strong{font-weight:900}.brand small{letter-spacing:.7px}
+.status-pill{background:#0f314f;border:1px solid #4b94be;box-shadow:inset 0 0 8px #0004}
+.status-pill.connected .status-dot{background:#21ecc0}
+.top-link{border:1px solid #a4d6f3;background:linear-gradient(#193b59,#0b2944);color:#eefaff}
+.bia-experience{background:linear-gradient(145deg,#173e5d,#0c2946 50%,#08233e);border:1.5px solid #8ccfea;box-shadow:0 0 25px #0b84b435,inset 0 1px #ffffff26;padding:22px;border-radius:24px}
+.bia-flow-top{border-bottom:1px solid #477d9d;padding:4px 8px 19px}
+.bia-flow-icon{border:1.5px solid #8cffe1;box-shadow:0 0 22px #42e7b63b}
+.bia-flow-top small{color:#71f2cc;letter-spacing:2.2px}
+.bia-flow-top h2{font-weight:900;letter-spacing:-.55px}
+.bia-flow-steps{position:relative;gap:12px;margin:22px 0 18px;isolation:isolate}
+.bia-flow-steps:before{content:"";position:absolute;z-index:-1;left:12%;right:12%;top:50%;height:2px;background:#8abbd6;transform:translateY(-50%)}
+.bia-flow-steps>span{min-height:53px;border:1px solid #72acd0;background:linear-gradient(120deg,#173856,#102b49);font-weight:800;border-radius:99px;font-size:15px;padding:10px;gap:11px;box-shadow:inset 0 1px #ffffff12}
+.bia-flow-steps b{width:37px;height:37px;font-size:18px;border:1px solid #94b9dc;background:#325775}
+.bia-flow-steps .active{background:linear-gradient(125deg,#087a60,#054f4b);border:2px solid #76ffdd;box-shadow:0 0 18px #4df9bc8b,inset 0 0 15px #32cb9e3b}
+.bia-flow-steps .active b{background:#8fffe0;border:0;color:#0d3742}
+.bia-studio{aspect-ratio:3/2;background:#d6e3df;border:1.5px solid #9ed4e9;box-shadow:0 13px 24px #0614257d;overflow:hidden;border-radius:24px}
+.bia-studio-image{width:100%;height:100%;object-fit:cover;object-position:center}
+.bia-studio:after{content:"";pointer-events:none;position:absolute;inset:0;box-shadow:inset 0 0 22px #102e3652;border-radius:inherit}
+.bia-studio-speech{z-index:2;right:3.5%;top:8%;max-width:47%;min-width:0;display:flex;gap:10px;align-items:center;padding:14px 17px;border-radius:34px 34px 34px 6px;background:linear-gradient(140deg,#f8fffded,#e8f9f5ed);border:2px solid #2be3aa;color:#092f48;line-height:1.23;font-size:clamp(13px,2vw,22px);font-weight:900;box-shadow:0 8px 21px #0a2b3461;backdrop-filter:blur(7px)}
+.bia-studio-speech:after{content:"";position:absolute;bottom:-15px;left:12%;width:25px;height:25px;background:#f0fbf6;clip-path:polygon(0 0,100% 0,0 100%);filter:drop-shadow(0 2px #2be3aa)}
+.bia-avatar-dot{flex:none;display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:#7af8cd;color:#105f52;font-size:20px;padding:0}
+.bia-monitor-overlay{z-index:2;top:49%;right:8%;width:27%;height:25%;transform:rotate(.5deg);color:#cfffee;padding:4px 6px;gap:5px;text-shadow:0 1px 4px #001926;font-size:clamp(8px,1.1vw,15px)}
+.bia-monitor-overlay strong{color:#fff;font-weight:900}.bia-monitor-overlay small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bia-flow-activity{background:linear-gradient(125deg,#214d6a,#10344f);border:1.5px solid #81bfdf;border-radius:21px;align-items:center;margin:16px 0;padding:20px 18px}
+.bia-flow-activity-icon{background:transparent;border:2px solid #65eac9;border-radius:50%;width:46px;height:46px;font-size:27px;color:#72f6d0}
+.bia-flow-activity h3{font-weight:900;font-size:17px;margin-bottom:5px}.bia-flow-activity p{font-size:15px;line-height:1.46;color:#e6f7fe}
+.bia-captured-data{background:linear-gradient(#1b4562,#123550);border:1px solid #649aba;border-radius:20px;padding:17px}
+.bia-captured-data h3{font-size:15px;margin:0 0 13px;color:#c6e7fa}
+.bia-captured-data dl>div{border:1px solid #6093b3;background:#0c2b47;padding:15px 17px;border-radius:14px}
+.bia-captured-data dt,.bia-captured-data dd{font-size:14px}
+.bia-captured-data dt{font-weight:900;min-width:125px}.bia-captured-data dd{font-style:italic}
+#biaFlowHint{color:#aff6df;font-size:13px}
+.bia-report-ready .bia-ready-intro{padding-top:18px}.bia-ready-intro h2{font-size:clamp(20px,2.5vw,30px)}
+.bia-ready-conversation blockquote{background:linear-gradient(140deg,#285572,#1a3e5a);border-radius:22px 22px 22px 4px}
+.bia-small-portrait{background:#60e2bf url('/bia-premium.png?v=31') no-repeat 29% 35%/390%;border:1px solid #83e9d2}
+.bia-document-card{border:1.5px solid #699dbc;background:linear-gradient(145deg,#214766,#123654)}
+.bia-paper{background:linear-gradient(150deg,#fff,#f4faff 70%,#b7f9df 70%,#079981);border:1px solid #82d0e0}
+.bia-ready-actions button{font-size:16px;border:1.5px solid #a2cbe3;background:linear-gradient(#204c6a,#143750);box-shadow:0 5px 15px #00132444}
+.bia-ready-actions .bia-action-primary{background:linear-gradient(120deg,#8ffff0,#2dedba);color:#043930}
+.bia-overlay-dock{background:linear-gradient(135deg,#143c57ed,#092840f7);border:1px solid #5cb7d3}
+.bia-voice-primary{font-size:17px;border-radius:16px;background:linear-gradient(115deg,#a4ffe0,#32e9b7);color:#072d38;box-shadow:0 7px 24px #00a78030}
+.bia-email-review-head{border:1.5px solid #80b9cf;background:linear-gradient(125deg,#224a67,#13364f);padding:17px}
+.bia-email-review-head p{font-size:17px}
+.bia-email-review .email-body label{font-size:14px}
+.bia-email-review .email-body input,.bia-email-review .email-body textarea{background:#0e2b46;border:1.5px solid #7baac8;font-size:16px}
+.bia-email-review #emailSendGmail{background:linear-gradient(110deg,#9fffe5,#35efbd);font-weight:900}
+.bia-flow-active .sidebar .navlink[data-nav="office"]{background:linear-gradient(120deg,#30618c,#143e5c);border-bottom:3px solid #4df3c4}
+.scene-agent-head>span.bia-portrait{background:#75dcc1 url('/bia-premium.png?v=31') no-repeat 30% 38% / 450%;color:transparent;border:1px solid #90f5df;box-shadow:0 0 12px #59dfbd77}
+@media(max-width:1000px){
+ .layout{grid-template-columns:1fr!important;display:block}
+ .topbar{padding:16px 20px}
+ .sidebar{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding:7px 16px 10px;background:#0b223b;border:0;border-bottom:1px solid #3b6785;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .sidebar-heading,.sidebar-foot,.sidebar #agentLinks{display:none!important}
+ .sidebar .navlink{flex:1 0 auto;width:auto;text-align:center;justify-content:center;padding:13px 15px;white-space:nowrap;border-radius:14px;font-size:14px}
+ .sidebar .navlink.active{box-shadow:inset 4px 0 #47e9b4,inset 0 -3px #52f4c8}
+ .main{padding:19px 16px 125px}
+ .assistant-panel{grid-column:auto;max-height:660px;margin:20px 16px}
+ .welcome{display:none}
+ .office3d-wrap{height:min(75svh,700px);min-height:480px}
+ .scene-mobile-tools{display:block}
+ .scene-title>strong,.scene-title>small,.scene-kpis,.scene-bottom{display:none}
+ .scene-camera{display:none}.office3d-wrap.menu-open .scene-camera{display:flex}
+ .scene-agent-card{left:12px;right:12px;bottom:12px;width:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px}
+ .scene-agent-head{flex:1}.scene-agent-buttons{display:flex;flex-direction:column;margin:0;width:145px}
+ .scene-agent-buttons button{padding:8px}
+ .bia-experience{max-width:880px;margin:0 auto}
+}
+@media(max-width:670px){
+ .topbar{min-height:0;padding:17px 13px 16px;gap:17px}
+ .brand{gap:12px}.brand-mark{height:59px;width:59px;border-radius:15px;font-size:28px}
+ .brand strong{font-size:clamp(19px,5vw,24px);letter-spacing:-.3px}.brand small{font-size:11px;letter-spacing:.45px}
+ .top-actions{justify-content:space-between;gap:10px}.status-pill{font-size:12px;padding:10px 14px}.top-link{font-size:12px;padding:11px 13px}
+ .sidebar{padding:10px 9px 10px;gap:5px}
+ .sidebar .navlink{padding:11px 9px;gap:6px;font-size:12px;border-radius:12px 12px 0 0}
+ .sidebar .navlink span{font-size:18px}.sidebar .navlink[data-nav="activity"]{display:none}
+ .main{padding:10px 9px 118px}
+ .bia-experience{padding:14px 10px 24px;border-radius:19px}
+ .bia-flow-top{gap:9px;padding:7px 5px 17px}.bia-flow-icon{height:44px;width:44px;flex:none}
+ .bia-flow-top small{font-size:10px;letter-spacing:1.3px}
+ .bia-flow-top h2{font-size:20px;line-height:1.15}
+ #biaFlowClose{width:39px;height:39px;flex:none}
+ .bia-flow-steps{gap:6px;margin:16px 0}
+ .bia-flow-steps>span{min-height:48px;gap:5px;font-size:clamp(10px,2.7vw,13px);padding:5px 4px}
+ .bia-flow-steps b{height:29px;width:29px;font-size:14px}
+ .bia-studio{aspect-ratio:1.19;border-radius:18px}
+ .bia-studio-image{height:100%;object-fit:cover;object-position:38% center}
+ .bia-studio-speech{top:8%;right:4%;max-width:52%;font-size:clamp(11px,3vw,15px);padding:10px 9px;border-radius:20px 20px 20px 5px;gap:5px;line-height:1.24}
+ .bia-avatar-dot{width:28px;height:28px;font-size:16px}
+ .bia-monitor-overlay{top:48%;right:5%;width:34%;height:25%;font-size:8px;line-height:1.12;gap:3px}
+ .bia-monitor-overlay strong{font-size:9px}.bia-monitor-overlay small{font-size:7px}
+ .bia-flow-activity{margin:13px 0;padding:14px 13px;gap:11px;border-radius:16px}
+ .bia-flow-activity-icon{width:37px;height:37px;font-size:21px}
+ .bia-flow-activity h3{font-size:14px}.bia-flow-activity p{font-size:12px}
+ .bia-captured-data{padding:12px}.bia-captured-data h3{font-size:13px}
+ .bia-captured-data dl{gap:7px}
+ .bia-captured-data dl>div{flex-direction:row;align-items:flex-start;padding:12px 10px;gap:8px}
+ .bia-captured-data dt{font-size:12px;min-width:85px}.bia-captured-data dd{font-size:12px}
+ .bia-flow-inline-mic{display:none}
+ .bia-overlay-dock{padding:8px 8px;gap:7px;bottom:max(9px,env(safe-area-inset-bottom));border-radius:21px}
+ .bia-voice-primary{font-size:clamp(12px,3.5vw,16px);padding:10px 12px;min-height:51px}
+ .bia-overlay-dock strong{font-size:11px;white-space:normal;line-height:1.3}
+ .bia-voice-ace{font-size:10px;padding:9px 7px}
+ .bia-voice-sound{height:47px;width:40px}
+ .office3d-wrap{height:min(67svh,570px);min-height:450px;border-radius:21px}
+ .scene-agent-card{bottom:8px;left:7px;right:7px;padding:9px;gap:7px}
+ .scene-agent-head>span{width:50px;height:50px;font-size:28px}
+ .scene-agent-head small{font-size:9px}.scene-agent-head strong{font-size:18px}
+ .scene-agent-buttons{width:107px}.scene-agent-buttons button{font-size:10px;padding:7px 5px}
+ .bia-document-card{padding:12px;gap:10px}
+ .bia-ready-actions button{font-size:12px}
+ .bia-ready-conversation blockquote{font-size:15px}
+ .bia-email-review-head p{font-size:14px}
+}
+@media(max-width:370px){
+ .bia-flow-steps>span{font-size:10px}.bia-flow-steps b{height:24px;width:24px}
+ .brand strong{font-size:18px}.brand-mark{width:48px;height:48px}
+ .sidebar .navlink{font-size:10px;padding:10px 6px}
+}

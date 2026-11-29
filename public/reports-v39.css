@@ -1,0 +1,18 @@
+/* Relatórios por categoria, períodos e envio por Gmail — v39 */
+.report-gmail-panel{display:flex;flex-direction:column;gap:10px;margin-top:13px;padding:15px;border:1px solid #70aeca;border-radius:16px;background:linear-gradient(125deg,#153f5d,#102c48);box-shadow:inset 0 1px #ffffff22}
+.report-gmail-panel label{display:flex;flex-direction:column;gap:7px;font-size:13px;color:#e0f2ff;font-weight:750}
+.report-gmail-panel input{min-height:45px;width:100%;padding:12px 13px;border:1px solid #8cbad3;border-radius:11px;background:#0d263f;color:#f5fbff;font:inherit}
+.report-gmail-panel button{min-height:48px;border-radius:12px;font-weight:800;background:linear-gradient(105deg,#76f7d7,#25d9af);color:#042c37}
+.report-gmail-panel button:disabled{opacity:.60;cursor:progress}
+.report-gmail-panel small{line-height:1.45;color:#cae4ef;font-size:12px}
+@media(max-width:620px){.report-gmail-panel{padding:12px}.report-gmail-panel button{font-size:13px}}
+/* v41 — prévia do relatório completo realmente renderizada e legível no celular. */
+.ace-preview-loading{padding:14px 17px;border:1px solid #8fc5d9;border-radius:12px;color:#e3f8ff;background:#16425e;font-size:14px;font-weight:700;margin:12px 0;line-height:1.45}
+.ace-report-preview{display:block!important;width:100%!important;min-height:680px!important;height:min(78vh,1020px)!important;max-height:none!important;background:#fff!important;border:1px solid #acd4e8!important;border-radius:17px!important;box-shadow:0 8px 24px #08172755!important}
+#aceReportPreviewBox{background:transparent!important;min-height:0!important}
+#aceReportPreviewBox h3{margin:15px 0 11px;color:#f7fbff}
+#aceReportPreviewBox .hidden{display:none!important}
+@media(max-width:650px){
+.ace-report-preview{height:65svh!important;min-height:570px!important;border-radius:13px!important}
+.ace-preview-loading{padding:12px;font-size:13px}
+}

@@ -1,0 +1,47 @@
+/* V32 — microfone operacional, escuta visível e progresso legível */
+.bia-voice-primary.listening,.voice-mic.listening,.scene-fullscreen-voice .voice-mic.listening{
+ background:linear-gradient(120deg,#ff5b65,#d82645)!important;color:#fff!important;
+ border:2px solid #ffb8bc!important;box-shadow:0 0 0 4px #fc344b40,0 0 23px #ff415d91!important;
+ animation:biaMicPulse 1.15s ease-in-out infinite;
+}
+@keyframes biaMicPulse{0%,100%{box-shadow:0 0 0 3px #fd3c5340,0 0 13px #fa536b8a}50%{box-shadow:0 0 0 9px #fb536a15,0 0 26px #fc5d75a0}}
+body.bia-flow-active:has(#biaOverlayMic.listening) #biaOverlayDock{border:2px solid #ff8192;box-shadow:0 0 17px #ef435666,0 8px 30px #0009}
+#biaOverlayMic{transition:background .13s ease,border-color .13s ease;min-width:0;touch-action:manipulation}
+.bia-listening-badge{z-index:4;position:absolute;left:3.5%;top:5%;display:flex;align-items:center;gap:9px;background:#d42e43f2;color:#fff;padding:11px 13px;border-radius:999px;font-size:12px;font-weight:900;letter-spacing:1px;border:1px solid #ffc4c9;box-shadow:0 6px 20px #401b2b7a}
+.bia-sound-eq{height:19px;display:flex;align-items:center;gap:3px}.bia-sound-eq i{height:9px;width:3px;background:#fff;border-radius:3px;animation:biaEqualize .65s ease-in-out infinite alternate}
+.bia-sound-eq i:nth-child(2){animation-delay:.15s}.bia-sound-eq i:nth-child(3){animation-delay:.30s}.bia-sound-eq i:nth-child(4){animation-delay:.45s}
+@keyframes biaEqualize{to{height:19px}}
+.bia-studio-image{transition:opacity .2s ease}
+.bia-studio.bia-is-listening .bia-studio-image{animation:biaPresence 4s ease-in-out infinite}
+@keyframes biaPresence{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}
+.bia-studio.bia-is-listening .bia-studio-speech{border-color:#ef5367;background:#fff9faef}
+.bia-visual-progress{display:flex;flex-direction:column;gap:12px;background:linear-gradient(135deg,#1c4765,#0b304c);border:1.5px solid #7bb9d5;padding:17px 18px;border-radius:17px;margin:12px 0 17px;box-shadow:0 7px 24px #0004}
+.bia-visual-progress-caption{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px}.bia-visual-progress-caption strong{font-size:16px;font-weight:900}.bia-visual-progress-caption span{color:#d0effa;font-size:12px}
+.bia-visual-progress-track{height:14px;width:100%;border:1px solid #a1d4ea;border-radius:99px;background:#14344e;position:relative;overflow:hidden}
+.bia-visual-progress-track span{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#31dbb2,#afffe8);transition:width .2s}
+.bia-visual-progress.is-working .bia-visual-progress-track span{width:42%;animation:biaActualWorking 2.1s ease-in-out infinite alternate}
+@keyframes biaActualWorking{from{transform:translateX(-100%)}to{transform:translateX(240%)}}
+.bia-monitor-overlay{top:47%;right:6%;width:33%;height:31%;padding:7px;gap:8px;overflow:hidden}
+.bia-monitor-overlay strong{font-size:clamp(11px,1.25vw,15px);line-height:1.2}
+.bia-monitor-overlay small{font-size:clamp(9px,1vw,12px);line-height:1.15}
+.bia-monitor-bars{width:100%;height:14px;margin-top:7px;background:#234f6a;border:1px solid #60cbb8;box-shadow:0 0 12px #24e9ba6b}
+.bia-monitor-bars:after{height:100%;width:55%;background:linear-gradient(90deg,#29cfa5,#b5ffdf);animation:biaActualWorking 2s ease-in-out infinite alternate}
+.bia-monitor-overlay:has(.bia-monitor-bars){text-shadow:0 1px 3px #000}
+.bia-studio:not(.bia-is-listening):not(.bia-is-processing) .bia-monitor-bars:after{animation:none;width:0}
+.bia-studio.bia-is-listening .bia-monitor-bars:after,.bia-studio.bia-is-processing .bia-monitor-bars:after{animation:biaActualWorking 2s ease-in-out infinite alternate}
+.bia-flow-active .bia-flow-activity{margin-top:14px}
+@media(max-width:670px){
+ .bia-visual-progress{padding:12px 13px;margin:9px 0 14px;gap:9px;border-radius:15px}
+ .bia-visual-progress-caption{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+ .bia-visual-progress-caption strong{font-size:14px}.bia-visual-progress-caption span{font-size:11px}
+ .bia-visual-progress-track{height:15px}
+ .bia-monitor-overlay{top:49%;right:3%;width:39%;height:31%;padding:2px 3px;gap:4px;font-size:11px}
+ .bia-monitor-overlay strong{font-size:clamp(9px,2.7vw,13px)}
+ .bia-monitor-overlay small{font-size:clamp(7px,2.05vw,10px)}
+ .bia-monitor-bars{width:100%;height:12px;margin-top:4px}
+ .bia-listening-badge{top:4%;left:3%;padding:9px 10px;font-size:10px;letter-spacing:.5px}
+ #biaOverlayMic{min-height:56px;font-size:14px}
+ .bia-overlay-dock{min-height:74px}
+ .bia-studio-speech{top:9%}
+}
+@media(prefers-reduced-motion:reduce){.bia-studio.bia-is-listening .bia-studio-image,.bia-sound-eq i,.bia-voice-primary.listening,.voice-mic.listening{animation:none}}

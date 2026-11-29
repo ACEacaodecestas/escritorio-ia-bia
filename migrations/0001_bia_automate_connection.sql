@@ -1,0 +1,1 @@
+CREATE TABLE bia_automate_connection (id integer PRIMARY KEY CHECK(id=1), token text NOT NULL)
